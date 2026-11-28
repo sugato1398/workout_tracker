@@ -1,0 +1,107 @@
+.workoutday {
+  color: var(--text);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* heading and its edit-input share a size so the toggle doesn't jump */
+.workoutday h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin: 4px 0 24px;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dayTitle {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  background-color: rgb(49, 41, 41);
+  color: var(--accent); /* matches the heading while editing */
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-family: inherit;
+  margin: 4px 0 24px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* the "choose workout" toolbar panel */
+.dayContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 26px;
+}
+
+.choose-label {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.select {
+  background: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.add-form input {
+  background: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  width: 220px;
+}
+
+/* ---------- today's exercise cards ---------- */
+.exerciseList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exerciseList:empty::after {
+  content: "No exercises added yet — choose one above";
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 6px 2px;
+}
+
+.exerciseCard {
+  background-color: var(--surface-2);
+  border-left: 4px solid var(--accent-hover);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.exerciseCard:hover {
+  background-color: rgb(72, 71, 71);
+  transform: translateX(4px);
+}

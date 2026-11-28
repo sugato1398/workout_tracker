@@ -1,0 +1,11 @@
+.error {
+  color: var(--error);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  text-align: center;
+  padding: 0 24px;
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  font-weight: 500;
+}

@@ -1,0 +1,81 @@
+/* blurred, dimmed layer covering the page */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* the floating card itself */
+.modal-card {
+  position: relative;   /* anchors the absolutely-positioned close button */
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  width: min(92vw, 560px);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  padding-right: 44px;   /* keeps long names from running under the × */
+  color: var(--accent);
+  font-size: 1.35rem;
+  text-transform: capitalize;
+}
+
+.set-heading {
+  margin: 18px 0 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-label {
+  margin-right: 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.field-input {
+  background: var(--field-bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 7px 10px;
+  width: 92px;
+  font-size: 0.95rem;
+  margin-right: 4px;
+  margin-left: 14px;
+}
+
+.modal-card .btn {
+  margin-top: 8px;
+  margin-right: 6px;
+}
+
+/* round × pinned to the card's top-right corner */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

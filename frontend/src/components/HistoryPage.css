@@ -1,0 +1,8 @@
+.placeholder {
+  color: var(--placeholder-green);
+  text-align: center;
+  margin-top: 18vh;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 500;
+  padding: 0 24px;
+}

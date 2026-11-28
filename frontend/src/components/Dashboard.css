@@ -1,0 +1,121 @@
+.dashboard {
+  color: var(--text);
+  /* responsive tile grid: 3 across on desktop, 1 on phones */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  align-content: start;
+  /* soft aqua glow bleeding down from the top of the page */
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    rgba(61, 217, 197, 0.12),
+    transparent 70%
+  );
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* label sits at the bottom of the tile */
+  align-items: flex-start;
+  min-height: 150px;
+  padding: 20px 22px;
+  overflow: hidden;            /* clips the icon if it overflows */
+
+  /* electric aqua tile — black text for contrast */
+  background: linear-gradient(
+    145deg,
+    #5ff0dd 0%,
+    #3dd9c5 55%,
+    #23b8a5 100%
+  );
+  color: var(--accent-ink);
+  border: 1px solid rgba(61, 217, 197, 0.35);
+  border-radius: 16px;
+
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-family: 'Courier New', Courier, monospace;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease, filter 0.18s ease;
+
+  /* entrance animation — `backwards` (not `both`) so the filled
+     animation doesn't block the hover transform afterwards */
+  animation: card-rise 0.45s ease backwards;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(61, 217, 197, 0.75);
+  box-shadow: 0 16px 40px rgba(61, 217, 197, 0.35);
+  filter: brightness(1.08);
+}
+
+.card:active {
+  transform: translateY(-1px);
+}
+
+/* per-card icon, top-left (pure CSS — no markup changes) */
+.card::before {
+  position: absolute;
+  top: 16px;
+  left: 22px;
+  font-style: normal;          /* emoji shouldn't inherit the italic */
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.card:nth-child(1)::before {
+  content: '\1F4AA';   /* 💪 */
+}
+.card:nth-child(2)::before {
+  content: '\1F4C8';   /* 📈 */
+}
+.card:nth-child(3)::before {
+  content: '\1F552';   /* 🕘 */
+}
+
+/* arrow, top-right — slides right on hover */
+.card::after {
+  content: '\2192';    /* → */
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-style: normal;
+  font-size: 1.5rem;
+  opacity: 0.65;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  transform: translateX(6px);
+  opacity: 1;
+}

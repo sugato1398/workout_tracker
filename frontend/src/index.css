@@ -1,0 +1,100 @@
+/* ---------- Design tokens (the whole palette in one place) ---------- */
+:root {
+  --bg: #000000;
+  --header-bg: rgb(8, 8, 8);
+  --surface: rgb(24, 24, 24);
+  --surface-2: rgb(56, 55, 55);
+  --field-bg: rgb(42, 42, 42);
+  --accent: #3dd9c5; /* electric aqua */
+  --accent-hover: #2ec4b1;
+  --accent-ink: #06100e; /* near-black text for ON-aqua surfaces */
+  --text: #e9f7f5; /* aqua-tinted off-white */
+  --text-muted: rgba(233, 247, 245, 0.65);
+  --line: rgba(61, 217, 197, 0.2);
+  --error: #ff4d4d;
+  --placeholder-green: #66bb6a;
+  --radius: 12px;
+
+  /* tells the browser to render native controls (selects, scrollbars)
+     in dark mode so they match the page */
+  color-scheme: dark;
+}
+
+/* every box: width/height include padding + border */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* visible focus ring for keyboard users only */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- Shared button system (used app-wide) ---------- */
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink); /* black text on aqua = strong contrast */
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(245, 222, 179, 0.1);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: rgba(255, 77, 77, 0.5);
+  color: #ff6b6b;
+  margin-left: 20px;
+}
+
+.btn-danger:hover {
+  background-color: rgba(255, 77, 77, 0.15);
+}
+
+/* respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
