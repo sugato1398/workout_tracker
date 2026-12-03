@@ -1,5 +1,3 @@
-import React from 'react'
-import WorkoutPanel from './WorkoutPanel'
 import { Link } from 'react-router-dom'
 import './Dashboard.css'
 

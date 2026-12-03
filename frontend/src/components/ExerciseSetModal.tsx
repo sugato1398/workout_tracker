@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import  { useState, type MouseEvent} from 'react'
 import type SetModel from '../models/ExerciseSetModel'
 import './ExerciseSetModal.css'
 import type { ExerciseSet } from '../models/ExerciseSetModel';
@@ -14,7 +14,7 @@ export default function ExerciseSetModal( {data , onClose}:ExerciseProps) {
     const [currWeight, setCurrWeight] = useState('');
     const [currReps, setCurrReps] = useState('');
 
-const closeCard = (e) => {
+const closeCard = (e:MouseEvent<HTMLDivElement>) => {
     if (e.target == e.currentTarget)
         onClose();
 }
