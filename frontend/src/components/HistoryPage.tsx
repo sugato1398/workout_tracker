@@ -1,4 +1,3 @@
-import React from 'react'
 import './HistoryPage.css'
 
 export default function HistoryPage() {

@@ -1,4 +1,3 @@
-import React from 'react'
 import './StatisticsPage.css'
 
 export default function StatisticsPage() {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import  { useState, type KeyboardEvent,  type SubmitEvent } from 'react'
 import './UserWorkoutList.css'
 import type SetModel from '../models/ExerciseSetModel'
 import ExerciseSetModal from './ExerciseSetModal';
@@ -15,7 +15,6 @@ export default function UserWorkoutList() {
     const [currExercises, setCurrExercises] = useState<SetModel[]>([])
     const [showInputForm, setShowInputForm] = useState(false)
     const [newWorkout, setNewWorkout] = useState('')
-    const [showModal, setShowModal] = useState(false)
     const [selectedWorkout, setSelectedWorkout] = useState<SetModel>()
 
     var counter=0;
@@ -29,17 +28,17 @@ export default function UserWorkoutList() {
         }
     const uploadData = () => {}
 
-    const handleKey = (e) => {
+    const handleKey = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "Enter") {setIsEditing(false); setTitle(titleDraft);}
         if (e.key === "Escape") { setIsEditing(false);setTitleDraft(title); }
     }
 
-    const addExercises = (e) => {
+    const addExercises = (e: string) => {
         const newWorkoutModel = { id: crypto.randomUUID(), name: e, date: new Date()}
         setCurrExercises(prev => [...prev,newWorkoutModel])
     }
 
-    const handeAddNewWorkout = (e) => { 
+    const handeAddNewWorkout = (e: SubmitEvent<HTMLFormElement>) => { 
         e.preventDefault()
         const newWorkoutModel: SetModel = { id: crypto.randomUUID(), name: newWorkout, date: new Date()}
 
