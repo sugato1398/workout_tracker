@@ -15,6 +15,6 @@ class WorkoutService:
                          date= payload.date,
                          workoutDay = payload.workoutDay, 
                          workoutName = w.exerciseName, 
-                         sets = w.sets) for w in payload.exercises]
+                         sets = [s.model_dump() for s in w.sets]) for w in payload.exercises]
 
         self.workoutrepo.add_all(rows)
