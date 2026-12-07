@@ -11,7 +11,7 @@ import type { Exercises } from '../api/types';
 export default function UserWorkoutList() {
 
     const [isEditing, setIsEditing] = useState<boolean>(false)
-    const [currDate, _] = useState(new Date())
+    const [currDate, _] = useState(new Date().toISOString().split("T")[0] )
     const [title, setTitle] = useState('Workout Day 1')
     const [titleDraft, setTitleDraft] = useState(title)
     const [options, setOptions] = useState<string[]>([])

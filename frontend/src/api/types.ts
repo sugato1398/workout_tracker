@@ -1,6 +1,6 @@
 export default interface WorkoutRequest {
     userId: string,
-    date: Date
+    date: string
     workoutDay: string,
     exercises: Exercises[] | [] 
 
