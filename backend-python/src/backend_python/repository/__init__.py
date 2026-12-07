@@ -1,0 +1,2 @@
+from .exerciseRepository import exerciseRepository
+from .workoutRepository import workoutRepository
