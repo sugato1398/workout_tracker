@@ -5,7 +5,7 @@ import type { ExerciseSet } from '../models/ExerciseSetModel';
 
 type ExerciseProps = {
     data: SetModel;
-    onClose: () => void;
+    onClose: (sets: ExerciseSet[]) => void;
 
 }
 export default function ExerciseSetModal( {data , onClose}:ExerciseProps) {
@@ -16,7 +16,7 @@ export default function ExerciseSetModal( {data , onClose}:ExerciseProps) {
 
 const closeCard = (e:MouseEvent<HTMLDivElement>) => {
     if (e.target == e.currentTarget)
-        onClose();
+        onClose(exerciseSets);
 }
 
 const addRow = () => {
@@ -58,7 +58,7 @@ const removeRow = (id:number) => {
             <label className='field-label'>Reps:<input value = {currReps} className='field-input' onChange={e => setCurrReps(e.target.value)}/></label>
             <button className='btn btn-ghost' onClick = {addRow}> Add sets</button>      
             
-            <button className='btn btn-primary modal-close' onClick={onClose} aria-label='Close'>×</button>
+            <button className='btn btn-primary modal-close' onClick={() => onClose(exerciseSets)} aria-label='Close'>×</button>
         </div>
     </div>
   )

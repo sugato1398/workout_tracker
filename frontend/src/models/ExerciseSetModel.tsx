@@ -1,7 +1,6 @@
 export default interface SetModel {
     id: string,
     name: string,
-    date: Date,
     setInfo ?: ExerciseSet[]
 }
 
